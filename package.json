@@ -1,0 +1,24 @@
+{
+  "name": "nestjs-mastery",
+  "version": "1.0.0",
+  "description": "\"# nestjs-mastery\"",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sajghaa/nestjs-mastery.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Sajghaa/nestjs-mastery/issues"
+  },
+  "homepage": "https://github.com/Sajghaa/nestjs-mastery#readme"
+}
