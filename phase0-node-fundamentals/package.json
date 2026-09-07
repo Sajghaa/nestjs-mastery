@@ -1,0 +1,19 @@
+{
+  "name": "phase0-node-fundamentals",
+  "version": "1.0.0",
+  "description": "A command-line tool that monitors the health of a list of URLs. It demonstrates:\r - Non-blocking I/O with async/await\r - Modules and separation of concerns\r - Reading from and writing to the file system\r - Environment variables for configuration\r - Using the event loop with `setInterval`\r - Making HTTP requests without external libraries",
+  "main": "index.js",
+"scripts": {
+  "build": "tsc",
+  "start": "node dist/index.js",
+  "dev": "tsc && node dist/index.js"
+},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@types/node": "^26.5.0",
+    "typescript": "^7.0.2"
+  }
+}
