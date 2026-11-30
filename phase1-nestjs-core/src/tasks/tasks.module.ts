@@ -2,8 +2,7 @@ import { Module } from '@nestjs/common';
 import { TasksController } from './tasks.controller';
 import { TasksService } from './tasks.service';
 import { LoggerService } from './logger.service';
-
-export const APP_NAME = 'APP_NAME';
+import { APP_NAME } from './constants';
 
 @Module({
   controllers: [TasksController],
