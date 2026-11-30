@@ -1,10 +1,15 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, NotFoundException, Inject } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import type { CreateTaskInput, Task, UpdateTaskInput } from './task.model';
-
+import { LoggerService } from './logger.service';
+import { APP_NAME } from './tasks.module';
 @Injectable()
 export class TasksService {
   private tasks: Task[] = [];
+  constructor(
+    private readonly logger: LoggerService,
+    @Inject(APP_NAME) private readonly appName: string,
+  ) {}
 
   findAll(): Task[] {
     return this.tasks;
@@ -19,6 +24,7 @@ export class TasksService {
   }
 
   create(input: CreateTaskInput): Task {
+    this.logger.log(`[${this.appName}] Creating task: ${input.title}`);
     const now = new Date();
     const task: Task = {
       id: randomUUID(),
