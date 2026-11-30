@@ -2,7 +2,7 @@ import { Injectable, NotFoundException, Inject } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import type { CreateTaskInput, Task, UpdateTaskInput } from './task.model';
 import { LoggerService } from './logger.service';
-import { APP_NAME } from './tasks.module';
+import { APP_NAME } from './constants';
 @Injectable()
 export class TasksService {
   private tasks: Task[] = [];
