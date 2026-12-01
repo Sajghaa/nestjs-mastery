@@ -1,9 +1,9 @@
-import { Injectable, NotFoundException, Inject } from '@nestjs/common';
+import { Injectable, NotFoundException, Inject, Scope } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import type { CreateTaskInput, Task, UpdateTaskInput } from './task.model';
 import { LoggerService } from './logger.service';
 import { APP_NAME } from './constants';
-@Injectable()
+@Injectable({ scope: Scope.REQUEST })
 export class TasksService {
   private tasks: Task[] = [];
   constructor(

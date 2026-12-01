@@ -11,10 +11,20 @@ import {
 } from '@nestjs/common';
 import type { CreateTaskInput, Task, UpdateTaskInput } from './task.model';
 import { TasksService } from './tasks.service';
+import { TrackerService } from './tracker.service';
+import { CreateTaskDto } from './dto/create-task.dto';
 
 @Controller('tasks')
 export class TasksController {
-  constructor(private readonly tasksService: TasksService) {}
+  constructor(
+    private readonly tasksService: TasksService,
+    private readonly trackerService: TrackerService,
+  ) {}
+
+  @Get('tacker')
+  getTracker() {
+    return { instanceId: this.trackerService.getInstanceId() };
+  }
 
   @Get()
   findAll(): Task[] {
@@ -27,7 +37,7 @@ export class TasksController {
   }
 
   @Post()
-  create(@Body() body: CreateTaskInput): Task {
+  create(@Body() body: CreateTaskDto): Task {
     return this.tasksService.create(body);
   }
 
