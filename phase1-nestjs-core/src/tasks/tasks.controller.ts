@@ -13,6 +13,7 @@ import type { CreateTaskInput, Task, UpdateTaskInput } from './task.model';
 import { TasksService } from './tasks.service';
 import { TrackerService } from './tracker.service';
 import { CreateTaskDto } from './dto/create-task.dto';
+import { UpdateTaskDto } from './dto/update-task.dto';
 
 @Controller('tasks')
 export class TasksController {
@@ -44,7 +45,7 @@ export class TasksController {
   @Patch(':id')
   update(
     @Param('id') id: string,
-    @Body() body: UpdateTaskInput,
+    @Body() body: UpdateTaskDto,
   ): Task {
     return this.tasksService.update(id, body);
   }
