@@ -1,55 +1,54 @@
-import { Injectable, NotFoundException, Inject, Scope } from '@nestjs/common';
-import { randomUUID } from 'node:crypto';
-import type { CreateTaskInput, Task, UpdateTaskInput } from './task.model';
+import { Injectable, NotFoundException } from '@nestjs/common';
+import type { Task } from './task.model';
+import { CreateTaskDto } from './dto/create-task.dto';
+import { UpdateTaskDto } from './dto/update-task.dto';
+import { PrismaService } from '../prisma/prisma.service';
 import { LoggerService } from './logger.service';
 import { APP_NAME } from './constants';
-@Injectable({ scope: Scope.REQUEST })
+import { Inject } from '@nestjs/common';
+
+@Injectable()
 export class TasksService {
-  private tasks: Task[] = [];
   constructor(
+    private readonly prisma: PrismaService,
     private readonly logger: LoggerService,
     @Inject(APP_NAME) private readonly appName: string,
   ) {}
 
-  findAll(): Task[] {
-    return this.tasks;
+  async findAll(): Promise<Task[]> {
+    return this.prisma.task.findMany();
   }
 
-  findOne(id: string): Task {
-    const task = this.tasks.find((t) => t.id === id);
+  async findOne(id: string): Promise<Task> {
+    const task = await this.prisma.task.findUnique({ where: { id } });
     if (!task) {
       throw new NotFoundException(`Task with id "${id}" not found`);
     }
     return task;
   }
 
-  create(input: CreateTaskInput): Task {
+  async create(input: CreateTaskDto): Promise<Task> {
     this.logger.log(`[${this.appName}] Creating task: ${input.title}`);
-    const now = new Date();
-    const task: Task = {
-      id: randomUUID(),
-      title: input.title,
-      description: input.description,
-      completed: false,
-      createdAt: now,
-      updatedAt: now,
-    };
-    this.tasks.push(task);
-    return task;
+    
+    return this.prisma.task.create({
+      data: {
+        title: input.title,
+        description: input.description,
+      },
+    });
   }
 
-  update(id: string, input: UpdateTaskInput): Task {
-    console.log('🔥 UPDATE METHOD HIT!', id, input); // Add this line
-    const task = this.findOne(id);
-    Object.assign(task, input, { updatedAt: new Date() });
-    return task;
+  async update(id: string, input: UpdateTaskDto): Promise<Task> {
+    await this.findOne(id); // Ensure it exists and throw 404 if not
+    
+    return this.prisma.task.update({
+      where: { id },
+      data: input,
+    });
   }
 
-  remove(id: string): void {
-    const index = this.tasks.findIndex((t) => t.id === id);
-    if (index === -1) {
-      throw new NotFoundException(`Task with id "${id}" not found`);
-    }
-    this.tasks.splice(index, 1);
+  async remove(id: string): Promise<void> {
+    await this.findOne(id);
+    await this.prisma.task.delete({ where: { id } });
   }
 }

@@ -1,58 +1,47 @@
-import {
-  Body,
-  Controller,
-  Delete,
-  Get,
-  HttpCode,
-  HttpStatus,
-  Param,
-  Patch,
-  Post,
-} from '@nestjs/common';
-import type { CreateTaskInput, Task, UpdateTaskInput } from './task.model';
+import { Controller, Get, Post, Body, Patch, Param, Delete, HttpCode, HttpStatus, Inject } from '@nestjs/common';
 import { TasksService } from './tasks.service';
-import { TrackerService } from './tracker.service';
 import { CreateTaskDto } from './dto/create-task.dto';
 import { UpdateTaskDto } from './dto/update-task.dto';
+import { APP_NAME } from './constants';
 
 @Controller('tasks')
 export class TasksController {
   constructor(
     private readonly tasksService: TasksService,
-    private readonly trackerService: TrackerService,
+    @Inject(APP_NAME) private readonly appName: string,
   ) {}
 
-  @Get('tacker')
+  @Get('tracker')
   getTracker() {
-    return { instanceId: this.trackerService.getInstanceId() };
+    return { appName: this.appName };
   }
 
   @Get()
-  findAll(): Task[] {
+  async findAll() {
     return this.tasksService.findAll();
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string): Task {
+  async findOne(@Param('id') id: string) {
     return this.tasksService.findOne(id);
   }
 
   @Post()
-  create(@Body() body: CreateTaskDto): Task {
-    return this.tasksService.create(body);
+  async create(@Body() createTaskDto: CreateTaskDto) {
+    return this.tasksService.create(createTaskDto);
   }
 
   @Patch(':id')
-  update(
+  async update( 
     @Param('id') id: string,
-    @Body() body: UpdateTaskDto,
-  ): Task {
-    return this.tasksService.update(id, body);
+    @Body() updateTaskDto: UpdateTaskDto,
+  ) {
+    return this.tasksService.update(id, updateTaskDto);
   }
 
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
-  remove(@Param('id') id: string): void {
-    this.tasksService.remove(id);
+  async remove(@Param('id') id: string) {
+    await this.tasksService.remove(id);
   }
 }
