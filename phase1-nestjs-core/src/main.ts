@@ -6,6 +6,8 @@ import { GlobalExceptionFilter } from './common/filters/http-execption.filter';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
+  app.setGlobalPrefix('api');
+
   app.enableVersioning({
     type: VersioningType.URI,
     defaultVersion: '1',
