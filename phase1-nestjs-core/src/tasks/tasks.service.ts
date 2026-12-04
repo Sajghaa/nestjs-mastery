@@ -6,6 +6,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { LoggerService } from './logger.service';
 import { APP_NAME } from './constants';
 import { Inject } from '@nestjs/common';
+import { QueryTasksDto } from './dto/query-tasks.dto';
 
 @Injectable()
 export class TasksService {
@@ -15,8 +16,18 @@ export class TasksService {
     @Inject(APP_NAME) private readonly appName: string,
   ) {}
 
-  async findAll(): Promise<Task[]> {
-    return this.prisma.task.findMany();
+  async findAll(query: QueryTasksDto) {
+    const { page = 1, limit = 10, completed } = query;
+    const skip = (page - 1) * limit;
+
+    const where = completed !== undefined ? { completed } : {};
+
+    return this.prisma.task.findMany({
+      where,
+      skip,
+      take: limit,
+      orderBy: { createdAt: 'desc' },
+    });
   }
 
   async findOne(id: string): Promise<Task> {

@@ -1,10 +1,11 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, HttpCode, HttpStatus, Inject } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, HttpCode, HttpStatus, Inject, Query } from '@nestjs/common';
 import { TasksService } from './tasks.service';
 import { CreateTaskDto } from './dto/create-task.dto';
 import { UpdateTaskDto } from './dto/update-task.dto';
 import { APP_NAME } from './constants';
+import { QueryTasksDto } from './dto/query-tasks.dto';
 
-@Controller('tasks')
+@Controller({ path: 'tasks', version: '1' })
 export class TasksController {
   constructor(
     private readonly tasksService: TasksService,
@@ -17,8 +18,8 @@ export class TasksController {
   }
 
   @Get()
-  async findAll() {
-    return this.tasksService.findAll();
+  async findAll(@Query() query: QueryTasksDto) {
+    return this.tasksService.findAll(query);
   }
 
   @Get(':id')
