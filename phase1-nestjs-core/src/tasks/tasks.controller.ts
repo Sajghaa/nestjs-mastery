@@ -1,4 +1,5 @@
 import { Controller, Get, Post, Body, Patch, Param, Delete, HttpCode, HttpStatus, Inject, Query, UseGuards } from '@nestjs/common';
+import { AuthGuard } from '@nestjs/passport';
 import { AuthGuard } from '../common/guards/auth.guard';
 import { TasksService } from './tasks.service';
 import { CreateTaskDto } from './dto/create-task.dto';
@@ -7,7 +8,7 @@ import { APP_NAME } from './constants';
 import { QueryTasksDto } from './dto/query-tasks.dto';
 
 
-@UseGuards(AuthGuard)
+@UseGuards(AuthGuard('jwt'))
 @Controller({ path: 'tasks', version: '1' })
 export class TasksController {
   constructor(
